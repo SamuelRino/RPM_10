@@ -1,0 +1,75 @@
+﻿<Window x:Class="RPM_10.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RPM_10"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="1.7*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Menu Grid.ColumnSpan="4">
+            <MenuItem x:Name="btn_Info" Header="Информация" Click="btn_Info_Click" />
+            <MenuItem x:Name="btn_Exit" Header="Выход" Click="btn_Exit_Click"/>
+        </Menu>
+
+        <ListBox x:Name="lbox_museum" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="4" FontFamily="Courier New" SelectionChanged="lbox_museum_SelectionChanged"/>
+
+        <GroupBox Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="4" Header="Работа с коллекцией">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="0.6*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Label Content="Тип экспоната" Grid.Column="0" VerticalAlignment="Center"/>
+                <ComboBox x:Name="cb_type" Grid.Row="1" Grid.Column="0" Margin="3">
+                    <ComboBoxItem  Content="Картина"/>
+                    <ComboBoxItem  Content="Скульптура"/>
+                    <ComboBoxItem  Content="Артефакт"/>
+                </ComboBox>
+
+                <Label Content="Имя" Grid.Column="1" VerticalAlignment="Center"/>
+                <TextBox x:Name="tb_Name" Grid.Row="1" Grid.Column="1" Margin="3" VerticalContentAlignment="Center"/>
+
+                <Label Content="Возраст" Grid.Column="2" VerticalAlignment="Center"/>
+                <TextBox x:Name="tb_Age" Grid.Row="1" Grid.Column="2" Margin="3" VerticalContentAlignment="Center" PreviewKeyDown="PreviewKeyDown_InputTB"/>
+
+                <Label Content="Страна" Grid.Column="3" VerticalAlignment="Center"/>
+                <TextBox x:Name="tb_Country" Grid.Row="1" Grid.Column="3" Margin="3" VerticalContentAlignment="Center"/>
+
+                <Grid Grid.ColumnSpan="4" Grid.Row="3">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button x:Name="btn_Add" Grid.Column="0" Margin="5" Content="Добавить" Click="btn_Add_Click"/>
+                    <Button x:Name="btn_Update" Grid.Column="1" Margin="5" Content="Изменить" Click="btn_Update_Click"/>
+                    <Button x:Name="btn_Remove" Grid.Column="2" Margin="5" Content="Удалить" Click="btn_Remove_Click" />
+                </Grid>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</Window>
